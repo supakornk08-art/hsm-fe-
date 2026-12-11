@@ -1,5 +1,6 @@
 // HSM Check sheets — offline cache. เปลี่ยนเลขเวอร์ชันทุกครั้งที่อัปเดตไฟล์ index.html (เมนู EEHSM), startup.html, motor-temp.html, fault-lookup.html, flow-lube.html, descale-lube.html, cooling-fan.html, mill-motor.html, hyd-pump.html, gauge-water-air.html, hpc-air.html, earth-leak.html, special-gauge.html, sg-preset.html หรือ odg-viewer.html
-const CACHE = "hsm-check-1.24.4";
+const CACHE = "hsm-check-1.25.0";  // ← เลขนี้แสดงที่หน้า HUB (index.html) ด้วย: ขยับทุกครั้งที่ push
+const BUILD = "2026-12-11";        // ← วันที่ push (ปี-เดือน-วัน) แสดงคู่กับเลขเวอร์ชัน
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./eehsm-icon-180.png", "./eehsm-icon-192.png", "./eehsm-icon-512.png",
   "./startup.html", "./startup-manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png",
   "./motor-temp.html", "./motor-manifest.webmanifest", "./motor-icon-180.png", "./motor-icon-192.png", "./motor-icon-512.png",
@@ -17,9 +18,11 @@ const FILES = ["./", "./index.html", "./manifest.webmanifest", "./eehsm-icon-180
   "./odg-viewer.html", "./odg-manifest.webmanifest", "./odg-icon-180.png", "./odg-icon-192.png", "./odg-icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
+self.addEventListener("message", e => { if (e.data === "ver" && e.ports[0]) e.ports[0].postMessage({ ver: CACHE, build: BUILD }); });
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (/\/sw\.js$/.test(new URL(req.url).pathname)) return; // เช็กเวอร์ชัน: ต้องถามเซิร์ฟเวอร์จริงเสมอ (ไม่ใช้สำเนา)
   const isPage = req.mode === "navigate" || /\.(html|webmanifest)$|\/$/.test(new URL(req.url).pathname);
   if (isPage) {
     // หน้าใบตรวจ: มีเน็ต = โหลดตัวล่าสุดจากเซิร์ฟเวอร์ทันที (แล้วเก็บสำเนาไว้) · ไม่มีเน็ต = ใช้สำเนาในเครื่อง

@@ -55,12 +55,14 @@ a.it img{width:54px;height:54px;border-radius:12px;flex:none}
 .c-idle{background:var(--idlebg);color:var(--idle)} .c-run{background:var(--runbg);color:var(--run)}
 .c-ok{background:var(--okbg);color:var(--ok)} .c-d{background:var(--warnbg);color:var(--warn)} .c-x{background:var(--badbg);color:var(--bad)}
 .go{color:var(--muted);font-size:22px;flex:none}
+.ver{margin-left:auto;border:0;border-radius:999px;padding:5px 11px;font:700 12px/1.2 inherit;font-family:inherit;background:rgba(255,255,255,.16);color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.ver.ok{background:rgba(30,158,90,.9)} .ver.new{background:#f28c00;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)} .ver.off{opacity:.85}
 footer{max-width:860px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 <header><div class="hw">
-  <div class="top"><img class="logo" id="logo" alt="NIPPON STEEL | GSteel"></div>
+  <div class="top"><img class="logo" id="logo" alt="NIPPON STEEL | GSteel"><button class="ver" id="ver" type="button" disabled>v…</button></div>
   <div class="app"><img src="eehsm-icon-192.png" alt=""><div><h1>EEHSM</h1><p>Inspection &amp; Check sheets · HSM&amp;FE</p></div></div>
   <div class="today" id="today"></div>
 </div></header>
@@ -133,7 +135,58 @@ render();
 addEventListener('pageshow',render);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
 addEventListener('storage',render);
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
+// ── เวอร์ชัน (Patch) : เลขเดียวกับ CACHE ใน sw.js ──
+const SW_OK="serviceWorker" in navigator && location.protocol.startsWith("http");
+const verEl=document.getElementById('ver');
+const cmpVer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d;}return 0;};
+const fmtD=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return '';
+  const th=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  return ` · ${+m[3]} ${th[+m[2]-1]} ${String(+m[1]+543).slice(-2)}`;};
+async function deviceVer(){
+  if(!SW_OK) return {};
+  const c=navigator.serviceWorker.controller;
+  if(c){
+    const v=await new Promise(r=>{const ch=new MessageChannel(),t=setTimeout(()=>r(null),800);
+      ch.port1.onmessage=e=>{clearTimeout(t);r(e.data);};c.postMessage('ver',[ch.port2]);});
+    if(v&&v.ver) return {v:v.ver.replace(/^hsm-check-/,''),d:v.build};
+  }
+  if(!('caches' in window)) return {};
+  const ks=(await caches.keys()).filter(k=>k.startsWith('hsm-check-')).map(k=>k.slice(10)).sort(cmpVer);
+  return {v:ks[0]};
+}
+async function latestVer(){
+  if(!location.protocol.startsWith('http')) return {};
+  try{const t=await (await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text();
+    const m=/CACHE\s*=\s*"hsm-check-([^"]+)"/.exec(t), b=/BUILD\s*=\s*"([^"]+)"/.exec(t);
+    return m?{v:m[1],d:b&&b[1]}:{};}catch(e){return {};}
+}
+async function checkVer(){
+  const [dev,lat]=await Promise.all([deviceVer(),latestVer()]);
+  verEl.disabled=true; verEl.className='ver'; verEl.onclick=null;
+  if(lat.v&&dev.v&&dev.v!==lat.v){
+    verEl.className='ver new'; verEl.disabled=false;
+    verEl.textContent=`⟳ v${lat.v}${fmtD(lat.d)}`;
+    verEl.title=`มีเวอร์ชันใหม่ · เครื่องนี้ยังเป็น v${dev.v} · แตะเพื่ออัปเดต`;
+    verEl.onclick=doUpdate;
+  }else if(lat.v){
+    verEl.className='ver ok'; verEl.textContent=`v${lat.v}${fmtD(lat.d)} ✓`; verEl.title='เครื่องนี้เป็นเวอร์ชันปัจจุบันแล้ว';
+  }else if(dev.v){
+    verEl.className='ver off'; verEl.textContent=`v${dev.v}${fmtD(dev.d)} · ออฟไลน์`; verEl.title='ไม่มีเน็ต ตรวจสอบเวอร์ชันล่าสุดไม่ได้';
+  }else{ verEl.textContent='v–'; }
+}
+async function doUpdate(){
+  verEl.disabled=true; verEl.textContent='กำลังอัปเดต…';
+  let done=false; const go=()=>{if(!done){done=true;location.reload();}};
+  navigator.serviceWorker.addEventListener('controllerchange',go);
+  try{const r=await navigator.serviceWorker.getRegistration(); if(r) await r.update();}catch(e){}
+  setTimeout(go,4000);
+}
+if(SW_OK){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>setTimeout(checkVer,300));
+}
+checkVer();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVer();});
 </script>
 </body>
 </html>
