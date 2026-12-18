@@ -92,7 +92,8 @@ const INSP=[
  {no:'07',f:'gauge-water-air',ic:'gauge',nm:'Water & Air of Profile, Thickness gauge',ar:'HSM'},
  {no:'08',f:'hpc-air',ic:'hpcair',nm:'Temp. HPC & Air condition',ar:'Electrical room'},
  {no:'09',f:'special-gauge',ic:'spgauge',nm:'Special Gauge',ar:'HSM'},
- {no:'10',f:'earth-leak',ic:'earth',nm:'Earth leak Common Converter',ar:'EHSM'}];
+ {no:'10',f:'earth-leak',ic:'earth',nm:'Earth leak Common Converter',ar:'EHSM'},
+ {no:'11',f:'photo-sensor',ic:'psensor',nm:'Photo Sensor S2, S3, S4',ar:'HSM · S/D Maintenance',sd:1}];
 const TOOL=[{f:'fault-lookup',ic:'fault',nm:'TMdrive-10e3 Fault Lookup',ar:'ค้นความหมายรหัส Fault'},
  {f:'sg-preset',ic:'sg',nm:'F1–F6 ENT S/G Preset Count',ar:'แปลง Actual gap → ค่า count ที่ต้อง preset'},
  {f:'odg-viewer',ic:'odg',nm:'ODG Snap Viewer',ar:'เปิดดูกราฟไฟล์ .ogsf จาก ODG'}];
@@ -126,9 +127,10 @@ function render(){
   gInsp.innerHTML=INSP.map(i=>card(i,true)).join('');
   gTool.innerHTML=TOOL.map(i=>card(i,false)).join('');
   const t=today(); let done=0,run=0,D=0,X=0;
-  INSP.forEach(i=>{const s=status(i.f); if(s&&s.date===t&&s.n){ if(s.n>=s.total)done++; else run++; D+=s.D||0; X+=s.X||0; }});
+  const DAILY=INSP.filter(i=>!i.sd);  // ใบ S/D Maintenance ไม่นับในยอดรายวัน
+  DAILY.forEach(i=>{const s=status(i.f); if(s&&s.date===t&&s.n){ if(s.n>=s.total)done++; else run++; D+=s.D||0; X+=s.X||0; }});
   const d=new Date(), th=d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-  document.getElementById('today').innerHTML=`<span>${esc(th)}</span><span>ครบ <b>${done}</b>/10 ใบ</span>`+
+  document.getElementById('today').innerHTML=`<span>${esc(th)}</span><span>ครบ <b>${done}</b>/${DAILY.length} ใบ</span>`+
     (run?`<span>กำลังตรวจ <b>${run}</b></span>`:'')+(D?`<span>△ <b>${D}</b></span>`:'')+(X?`<span>X <b>${X}</b></span>`:'');
 }
 render();

@@ -1,5 +1,5 @@
-// HSM Check sheets — offline cache. เปลี่ยนเลขเวอร์ชันทุกครั้งที่อัปเดตไฟล์ index.html (เมนู EEHSM), startup.html, motor-temp.html, fault-lookup.html, flow-lube.html, descale-lube.html, cooling-fan.html, mill-motor.html, hyd-pump.html, gauge-water-air.html, hpc-air.html, earth-leak.html, special-gauge.html, sg-preset.html หรือ odg-viewer.html
-const CACHE = "hsm-check-1.25.1";  // ← เลขนี้แสดงที่หน้า HUB (index.html) ด้วย: ขยับทุกครั้งที่ push
+// HSM Check sheets — offline cache. เปลี่ยนเลขเวอร์ชันทุกครั้งที่อัปเดตไฟล์ index.html (เมนู EEHSM), startup.html, motor-temp.html, fault-lookup.html, flow-lube.html, descale-lube.html, cooling-fan.html, mill-motor.html, hyd-pump.html, gauge-water-air.html, hpc-air.html, earth-leak.html, special-gauge.html, photo-sensor.html, sg-preset.html หรือ odg-viewer.html
+const CACHE = "hsm-check-1.26.0";  // ← เลขนี้แสดงที่หน้า HUB (index.html) ด้วย: ขยับทุกครั้งที่ push
 const BUILD = "2026-12-18";        // ← วันที่ push (ปี-เดือน-วัน) แสดงคู่กับเลขเวอร์ชัน
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./eehsm-icon-180.png", "./eehsm-icon-192.png", "./eehsm-icon-512.png",
   "./startup.html", "./startup-manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png",
@@ -14,6 +14,7 @@ const FILES = ["./", "./index.html", "./manifest.webmanifest", "./eehsm-icon-180
   "./hpc-air.html", "./hpcair-manifest.webmanifest", "./hpcair-icon-180.png", "./hpcair-icon-192.png", "./hpcair-icon-512.png",
   "./special-gauge.html", "./spgauge-manifest.webmanifest", "./spgauge-icon-180.png", "./spgauge-icon-192.png", "./spgauge-icon-512.png",
   "./earth-leak.html", "./earth-manifest.webmanifest", "./earth-icon-180.png", "./earth-icon-192.png", "./earth-icon-512.png",
+  "./photo-sensor.html", "./psensor-manifest.webmanifest", "./psensor-icon-180.png", "./psensor-icon-192.png", "./psensor-icon-512.png",
   "./sg-preset.html", "./sg-manifest.webmanifest", "./sg-icon-180.png", "./sg-icon-192.png", "./sg-icon-512.png",
   "./odg-viewer.html", "./odg-manifest.webmanifest", "./odg-icon-180.png", "./odg-icon-192.png", "./odg-icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
