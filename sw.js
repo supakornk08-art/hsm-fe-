@@ -1,6 +1,6 @@
 // HSM Check sheets — offline cache. เปลี่ยนเลขเวอร์ชันทุกครั้งที่อัปเดตไฟล์ index.html (เมนู EEHSM), startup.html, motor-temp.html, fault-lookup.html, flow-lube.html, descale-lube.html, cooling-fan.html, mill-motor.html, hyd-pump.html, gauge-water-air.html, hpc-air.html, earth-leak.html, special-gauge.html, sg-preset.html หรือ odg-viewer.html
-const CACHE = "hsm-check-1.25.0";  // ← เลขนี้แสดงที่หน้า HUB (index.html) ด้วย: ขยับทุกครั้งที่ push
-const BUILD = "2026-12-11";        // ← วันที่ push (ปี-เดือน-วัน) แสดงคู่กับเลขเวอร์ชัน
+const CACHE = "hsm-check-1.25.1";  // ← เลขนี้แสดงที่หน้า HUB (index.html) ด้วย: ขยับทุกครั้งที่ push
+const BUILD = "2026-12-18";        // ← วันที่ push (ปี-เดือน-วัน) แสดงคู่กับเลขเวอร์ชัน
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./eehsm-icon-180.png", "./eehsm-icon-192.png", "./eehsm-icon-512.png",
   "./startup.html", "./startup-manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png",
   "./motor-temp.html", "./motor-manifest.webmanifest", "./motor-icon-180.png", "./motor-icon-192.png", "./motor-icon-512.png",

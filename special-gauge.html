@@ -244,7 +244,7 @@ const GROUPS=[
  {g:'F',name:'Flatness Gauge', head:'Standard'},
  {g:'S',name:'SDD',            head:'Standard'},
  {g:'D',name:'Weigher D/C',    head:'Controller'},
- {g:'P',name:'Photo Sensors',  head:'Air cooling', sub:'Check Air cooling'},
+ {g:'P',name:'Photo Sensors',  head:'Air cooling', sub:'S2, S3, S4 · Check Air cooling'},
 ];
 const ITEMS=[
  {g:'W',name:'Main air valve',                 std:'Open',        c:RMFM('oc')},
@@ -262,7 +262,8 @@ const ITEMS=[
  {g:'S',name:'Air valve SDD scanner',          std:'Normal Open', c:ONE('oc')},
  {g:'S',name:'System',                         std:'No Alarm',    c:ONE('ok')},
  {g:'D',name:'Weigh controller',               std:'No Alarm',    c:ONE('ok')},
- {g:'P',name:'S1, S2, S3, S4',                 std:'Normal Open', c:ONE('ok')},
+ {g:'P',name:'Main air valve', std:'Open',        c:ONE('ok')},
+ {g:'P',name:'WS-DS valve', std:'Open',        c:ONE('ok')},
 ];
 ITEMS.forEach(it=>{const sib=ITEMS.filter(x=>x.g===it.g); it.no=sib.indexOf(it)+1; it.k=it.g+it.no;});
 const GN=Object.fromEntries(GROUPS.map(G=>[G.g,G.name]));
