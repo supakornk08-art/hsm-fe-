@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>Checklist งานซ่อมสร้าง Prox</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1115);--ink:light-dark(#15171c,#eef0f4);--dim:light-dark(#5a606b,#a3a9b5);--line:light-dark(#d5d8de,#343842);--soft:light-dark(#f2f3f5,#1b1e25);--blue:light-dark(#1546c8,#8facff);--on:light-dark(#fff,#0f1115);--band:light-dark(#1546c8,#1a3585)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans Thai","Leelawadee UI",Thonburi,Tahoma,sans-serif;overflow-x:clip}
+.w{max-width:860px;margin:auto;padding-inline:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #ffb700;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--band);color:#fff;padding-block:24px 26px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0}
+.big{display:flex;align-items:baseline;gap:12px;margin:14px 0 12px}
+.big b{font-size:clamp(56px,16vw,84px);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:72px 1fr 40px;gap:10px;align-items:center;width:100%;min-height:44px;background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0}
+.bar span:first-child{font-weight:600}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.seg i{height:16px;background:#ffffff38;transition:background .2s}.seg i.d{background:#fff}
+.w1{width:100%;margin-top:14px;background:#fff!important;color:#1546c8!important}[hidden]{display:none!important}.btn:disabled{opacity:.6}
+#st{margin:0;padding-block:10px;font-size:14px;color:var(--dim)}
+#st.bad{color:light-dark(#b3261e,#ffb4ab);font-weight:600}
+</style>
+<header><div class="w"><h1>Checklist งานซ่อมสร้าง Prox</h1>
+<div class="big"><b id="pct">0%</b><span id="cnt">บันทึกแล้ว 0 จาก 8 ช่อง</span></div>
+<div id="bars"></div><button class="btn w1" id="pdf">Export PDF</button><button class="btn w1" id="shr" hidden>แชร์ / บันทึก PDF</button></div></header>
+<noscript><p class="w"><b>หน้านี้เป็นแค่ตัวอย่าง กรอกไม่ได้ ให้เปิดผ่านลิงก์ใน Safari หรือ Chrome</b></p></noscript>
+<div class="w"><p id="st" role="status">กำลังโหลดข้อมูลที่บันทึกไว้</p></div>
+<style>
+label.f{display:block;font-size:14px;color:var(--dim)}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:44px;margin-top:3px;padding:8px 10px;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.f textarea{min-height:72px;resize:vertical}
+details{border-top:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+summary::-webkit-details-marker{display:none}
+summary b{font-size:22px;line-height:1.2}summary em{font-style:normal;font-weight:600;color:var(--blue)}
+summary span{grid-column:1/-1}summary small{grid-column:1/-1;font-size:14px;color:var(--dim)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0 20px;border-top:1px solid var(--line)}
+.side{background:var(--soft);padding:12px;border-radius:8px;display:grid;gap:10px;align-content:start}
+.side h3{margin:0;font-size:19px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.side h3 small{font-size:13px;font-weight:500;color:var(--blue)}
+.ph{display:grid;gap:6px}.ph button{padding:0;border:0;background:none;cursor:zoom-in}
+.ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:var(--line)}
+.add{display:grid;place-items:center;text-align:center;min-height:56px;padding:8px;border:2px dashed var(--dim);border-radius:6px;cursor:pointer;font-weight:600;color:var(--blue)}
+.ph:empty+.add{aspect-ratio:4/3}
+.add input{position:absolute;opacity:0;width:1px;height:1px}.add:focus-within{outline:3px solid #ffb700}
+.btn{min-height:48px;padding:10px 18px;border:0;border-radius:6px;background:var(--blue);color:var(--on);font-weight:600;cursor:pointer}
+.btn.q{background:none;color:var(--ink);border:1px solid var(--dim)}
+footer{border-top:2px solid var(--ink);padding-block:20px 40px}footer p{color:var(--dim);font-size:14px}
+dialog{border:0;padding:12px;width:min(94vw,900px);max-width:none;background:var(--bg);color:var(--ink);border-radius:8px}
+dialog::backdrop{background:#000b}dialog img{display:block;max-width:100%;max-height:72vh;margin:0 auto 12px}
+dialog div{display:flex;gap:10px;justify-content:space-between}
+</style>
+<main class="w">
+<label class="f" style="margin-bottom:20px">ชื่อผู้ทำงาน<input id="who" autocomplete="name"></label>
+<div id="list"></div>
+<footer>
+<p style="display:flex;flex-wrap:wrap;gap:10px"><button class="btn" id="pdf2">Export PDF</button><button class="btn q" id="clr">ล้างข้อมูล เริ่มใหม่</button></p>
+</footer>
+</main>
+<dialog id="dlg" aria-label="รูปถ่าย"><img alt="รูปขยาย"><div><button class="btn q" id="del">ลบรูปนี้</button><button class="btn" id="cls">ปิด</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[
+ ['px4051','PX4051','E1 Spindle Lift (WS) Lower Limit','ON'],
+ ['px4053','PX4053','E1 Spindle Lift (DS) Lower Limit','ON'],
+ ['px4161','PX4161','R2 Latching Hook (Down)','ON'],
+ ['px4165','PX4165','R2 Top Stripper (Entry) Raising Limit','OFF']];
+const SD=[['before','ก่อนทำ'],['after','หลังทำ']];
+const blank=()=>({who:'',...Object.fromEntries(P.map(p=>[p[0],{before:{note:'',photos:[]},after:{note:'',photos:[]}}]))});
+let S=blank(),db=null,saving=false,again=false,tm=0;
+const say=(t,bad)=>{$('st').textContent=t;$('st').className=bad?'bad':''};
+const done=(id,s)=>!!(S[id][s].photos.length||S[id][s].note.trim());
+const total=()=>P.reduce((n,[id])=>n+done(id,'before')+done(id,'after'),0);
+$('bars').innerHTML=P.map(([id,n])=>`<button class="bar" data-go="${id}"><span>${n}</span><span class="seg" id="${id}-seg"><i></i><i></i></span><span id="${id}-n">0/2</span></button>`).join('');
+$('list').innerHTML=P.map(([id,n,d,st])=>`<details id="${id}" open><summary><b>${n}</b><em id="${id}-m"></em><span>${d}</span><small>สถานะในใบจด: ${st}</small></summary><div class="ba">${SD.map(([s,h])=>`<section class="side"><h3>${h}<small id="${id}-${s}-ok"></small></h3>
+<div class="ph" id="${id}-${s}-ph"></div>
+<label class="add"><span>เพิ่มรูป${h}</span><input type="file" accept="image/*" multiple id="${id}-${s}-file" data-id="${id}" data-s="${s}"></label>
+<label class="f">สภาพ${h}<textarea id="${id}-${s}-note" data-id="${id}" data-s="${s}"></textarea></label></section>`).join('')}</div></details>`).join('');
+function paint(){
+ for(const [id] of P){const n=done(id,'before')+done(id,'after');
+  SD.forEach(([s,h],i)=>{const ok=done(id,s);$(id+'-seg').children[i].className=ok?'d':'';$(`${id}-${s}-ok`).textContent=ok?'มีข้อมูลแล้ว':'';
+   const t=$(`${id}-${s}-note`);if(t!==document.activeElement)t.value=S[id][s].note;
+   $(`${id}-${s}-ph`).replaceChildren(...S[id][s].photos.map((u,k)=>{const q=document.createElement('button'),m=new Image;q.type='button';m.src=u;m.alt=`รูป${h} ${id.toUpperCase()} รูปที่ ${k+1}`;q.append(m);q.onclick=()=>show(id,s,k);return q}))});
+  $(id+'-n').textContent=n+'/2';$(id+'-m').textContent=n===2?'ครบแล้ว':n+'/2'}
+ if($('who')!==document.activeElement)$('who').value=S.who;
+ const t=total();$('pct').textContent=Math.round(t/8*100)+'%';$('cnt').textContent=`บันทึกแล้ว ${t} จาก 8 ช่อง`;
+}
+// เก็บข้อมูลไว้ในเบราว์เซอร์ของเครื่องที่เปิดไฟล์
+const open=()=>new Promise((ok,no)=>{const r=indexedDB.open('prox-checklist-px4051-4165',1);r.onupgradeneeded=()=>r.result.createObjectStore('d');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(m,f)=>new Promise((ok,no)=>{const t=db.transaction('d',m),q=f(t.objectStore('d'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)});
+async function save(){
+ clearTimeout(tm);if(!db)return;if(saving){again=true;return}saving=true;
+ try{await tx('readwrite',o=>o.put(S,'s'));say('บันทึกในเครื่องนี้แล้ว '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}))}
+ catch(e){say('บันทึกในเครื่องไม่สำเร็จ ให้ Export PDF ก่อนปิดหน้านี้',true)}
+ saving=false;if(again){again=false;save()}
+}
+async function shrink(file){
+ const u=URL.createObjectURL(file);
+ try{const m=new Image;m.src=u;await m.decode();const r=Math.min(1,1600/Math.max(m.naturalWidth,m.naturalHeight)),c=document.createElement('canvas');
+  c.width=Math.round(m.naturalWidth*r);c.height=Math.round(m.naturalHeight*r);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(m,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+ finally{URL.revokeObjectURL(u)}
+}
+$('list').addEventListener('input',e=>{const t=e.target;if(t.tagName!=='TEXTAREA')return;const {id,s}=t.dataset,w=done(id,s);S[id][s].note=t.value;if(w!==done(id,s))paint();clearTimeout(tm);tm=setTimeout(save,400)});
+$('list').addEventListener('change',async e=>{
+ const t=e.target;if(t.type!=='file'||!t.files.length)return save();
+ const {id,s}=t.dataset,fs=[...t.files],lab=t.previousElementSibling,old=lab.textContent;t.value='';t.disabled=true;let bad=0;
+ for(const [i,f] of fs.entries()){lab.textContent=`กำลังเพิ่ม ${i+1}/${fs.length}`;try{S[id][s].photos.push(await shrink(f))}catch(_){bad++}}
+ lab.textContent=old;t.disabled=false;paint();await save();if(bad)say(`เปิดไม่ได้ ${bad} รูป ให้ใช้ไฟล์ JPG หรือ PNG`,true);
+});
+$('who').addEventListener('input',()=>{S.who=$('who').value;clearTimeout(tm);tm=setTimeout(save,400)});
+$('who').addEventListener('change',save);
+addEventListener('pagehide',save);
+let cur=null;const DEL='ลบรูปนี้';
+function show(id,s,k){cur=[id,s,k];$('dlg').querySelector('img').src=S[id][s].photos[k];$('del').textContent=DEL;$('dlg').showModal()}
+$('cls').onclick=()=>$('dlg').close();
+$('del').onclick=()=>{if($('del').textContent===DEL){$('del').textContent='กดอีกครั้งเพื่อลบ';return}const [id,s,k]=cur;S[id][s].photos.splice(k,1);$('dlg').close();paint();save()};
+$('bars').onclick=e=>{const b=e.target.closest('[data-go]');if(b){const d=$(b.dataset.go);d.open=true;d.scrollIntoView({block:'start'})}};
+const CLR='ล้างข้อมูล เริ่มใหม่';let ct=0;
+$('clr').onclick=()=>{clearTimeout(ct);if($('clr').textContent===CLR){$('clr').textContent='กดอีกครั้ง: ลบรูปและข้อความทั้งหมด';ct=setTimeout(()=>$('clr').textContent=CLR,5000);return}$('clr').textContent=CLR;S=blank();paint();save()};
+
+// ---------- PDF: วาดหน้า A4 ลง canvas แล้วบรรจุเป็น PDF (ไม่ใช้อินเทอร์เน็ต) ----------
+const W=1240,H=1754,M=70,K=1.5,CW=(W-2*M-40)/2,FF=getComputedStyle(document.body).fontFamily;
+const seg=window.Intl?.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
+const gr=window.Intl?.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null;
+const cut=(z,t)=>z?[...z.segment(t)].map(x=>x.segment):[...t];
+function wrap(g,text,w){
+ const out=[];
+ for(const line of text.trim().split(/\r?\n/)){let c='';
+  for(const p of cut(seg,line)){
+   if(g.measureText(c+p).width<=w){c+=p;continue}
+   if(c.trim())out.push(c.trimEnd());c='';
+   if(g.measureText(p).width<=w){c=p.trimStart();continue}
+   for(const q of cut(gr,p)){if(c&&g.measureText(c+q).width>w){out.push(c);c=''}c+=q}}
+  out.push(c)}
+ return out;
+}
+const load=u=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=no;m.src=u});
+async function draw(){
+ const pages=[],now=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});let g,y;
+ const T=(t,x,yy,sz,wt=400,col='#15171c',al='left')=>{g.font=`${wt} ${sz}px ${FF}`;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,yy)};
+ const page=()=>{const c=document.createElement('canvas');c.width=W*K;c.height=H*K;g=c.getContext('2d');g.scale(K,K);g.fillStyle='#fff';g.fillRect(0,0,W,H);pages.push(c);y=M};
+ page();g.fillStyle='#1546c8';g.fillRect(0,0,W,170);
+ T('รายงานงานซ่อมสร้าง Prox',M,82,44,700,'#fff');T('วันที่ออกรายงาน '+now,M,130,24,400,'#fff');
+ T(Math.round(total()/8*100)+'%',W-M,86,52,700,'#fff','right');T(`บันทึกแล้ว ${total()} จาก 8 ช่อง`,W-M,130,24,400,'#fff','right');y=210;
+ g.font=`600 26px ${FF}`;for(const l of wrap(g,'ผู้ทำงาน: '+(S.who.trim()||'ไม่ได้ระบุ'),W-2*M)){T(l,M,y+22,26,600);y+=38}y+=16;
+ for(const [id,n,d,st] of P){
+  g.font=`400 24px ${FF}`;const col=[];
+  const solo=SD.every(([s])=>S[id][s].photos.length<2);
+  for(const [s] of SD){const ph=await Promise.all(S[id][s].photos.map(load)),r=[];
+   for(let i=0;i<ph.length;i+=2)r.push(ph.slice(i,i+2));
+   col.push({r,one:solo,tx:wrap(g,S[id][s].note||'-',CW)})}
+  const rows=[],big=Math.max(col[0].r.length,col[1].r.length);
+  if(!big)rows.push({h:70,none:[1,1]});
+  for(let i=0;i<big;i++)rows.push({h:Math.max(...col.map(c=>c.r[i]?(c.one?400:205):0))+12,im:col.map(c=>c.r[i]),none:col.map(c=>!i&&!c.r.length)});
+  for(let i=0;i<Math.max(...col.map(c=>c.tx.length));i++)rows.push({h:36,tx:col.map(c=>c.tx[i]),gap:i?0:8});
+  const head=k=>{g.fillStyle='#15171c';g.fillRect(M,y,W-2*M,3);T(n+(k?' (ต่อ)':''),M,y+44,34,700);T('สถานะในใบจด: '+st,W-M,y+44,22,400,'#5a606b','right');T(d,M,y+80,24);
+   SD.forEach(([s,h],i)=>T(h,M+i*(CW+40),y+124,26,700,'#1546c8'));y+=142};
+  const need=142+rows.reduce((a,r)=>a+r.h+(r.gap||0),0);
+  if(y+Math.min(need,H-2*M-40)>H-M-30)page();
+  head(0);
+  for(const r of rows){
+   if(y+r.h+(r.gap||0)>H-M-30){page();head(1)}
+   y+=r.gap||0;
+   [0,1].forEach(i=>{const x=M+i*(CW+40);
+    if(r.none?.[i]){g.fillStyle='#f2f3f5';g.fillRect(x,y,CW,58);T('ไม่มีรูป',x+CW/2,y+37,22,400,'#5a606b','center')}
+    if(r.im?.[i]){const c=col[i],bw=c.one?CW:(CW-10)/2,bh=c.one?400:205;r.im[i].forEach((m,k)=>{const f=Math.min(bw/m.width,bh/m.height),w=m.width*f,h=m.height*f,bx=x+k*(bw+10);g.fillStyle='#f2f3f5';g.fillRect(bx,y,bw,bh);g.drawImage(m,bx+(bw-w)/2,y+(bh-h)/2,w,h)})}
+    if(r.tx?.[i])T(r.tx[i],x,y+26,24)});
+   y+=r.h}
+  y+=34;
+ }
+ pages.forEach((c,i)=>{g=c.getContext('2d');T(`หน้า ${i+1}/${pages.length}`,W-M,H-36,20,400,'#5a606b','right')});
+ return pages;
+}
+async function pdf(){
+ const pages=await draw(),en=new TextEncoder,ch=[],off=[];let len=0;
+ const add=b=>{b=typeof b==='string'?en.encode(b):b;ch.push(b);len+=b.length};
+ const obj=(n,h,b)=>{off[n]=len;add(`${n} 0 obj\n${h}`);if(b){add('\nstream\n');add(b);add('\nendstream')}add('\nendobj\n')};
+ add('%PDF-1.4\n');add(new Uint8Array([37,226,227,207,211,10]));
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Count ${pages.length}/Kids[${pages.map((_,i)=>`${3+i*3} 0 R`).join(' ')}]>>`);
+ for(const [i,c] of pages.entries()){const n=3+i*3,j=Uint8Array.from(atob(c.toDataURL('image/jpeg',.88).split(',')[1]),x=>x.charCodeAt(0)),q=en.encode('q 595.28 0 0 841.89 0 0 cm /I Do Q');
+  obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);
+  obj(n+1,`<</Length ${q.length}>>`,q);
+  obj(n+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>`,j);c.width=0}
+ const x=len,n=off.length;add(`xref\n0 ${n}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${n}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(ch,{type:'application/pdf'});
+}
+// iPhone/Android: ส่ง PDF เข้า LINE หรือบันทึกลงไฟล์ผ่านเมนูแชร์
+let pf=null;
+function offer(f){let ok=false;try{ok=!!navigator.canShare?.({files:[f]})}catch(_){}pf=ok?f:null;$('shr').hidden=!ok}
+$('shr').onclick=()=>navigator.share({files:[pf]}).catch(e=>{if(e.name!=='AbortError')say('แชร์ไม่สำเร็จ ลองกด Export PDF อีกครั้ง',true)});
+$('list').addEventListener('input',()=>$('shr').hidden=true);
+const pb=[$('pdf'),$('pdf2')];
+pb.forEach(b=>b.onclick=async()=>{
+ pb.forEach(x=>{x.disabled=true;x.textContent='กำลังสร้าง PDF'});
+ try{const d=new Date,p=v=>String(v).padStart(2,'0'),bl=await pdf(),u=URL.createObjectURL(bl),a=document.createElement('a');
+  a.href=u;a.download=`Prox report ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.pdf`;document.body.append(a);a.click();a.remove();offer(new File([bl],a.download,{type:'application/pdf'}));setTimeout(()=>URL.revokeObjectURL(u),60000);
+  const l=8-total(),x=[!S.who.trim()&&'ชื่อผู้ทำงาน',l&&`ข้อมูล ${l} ช่อง`].filter(Boolean).join(' และ ');say(x?'สร้าง PDF แล้ว แต่ยังขาด'+x:'สร้าง PDF แล้ว ดูในโฟลเดอร์ดาวน์โหลด',!!x)}
+ catch(e){say('สร้าง PDF ไม่สำเร็จ ลองกดอีกครั้ง',true)}
+ pb.forEach(x=>{x.disabled=false;x.textContent='Export PDF'})});
+paint();
+(async()=>{try{db=await open();const s=await tx('readonly',o=>o.get('s'));
+  if(s&&total()===0&&!S.who)S=Object.assign(blank(),s);paint();
+  say('ข้อมูลเก็บในเครื่องและเบราว์เซอร์นี้เท่านั้น จบงานแล้วกด Export PDF');if(total()||S.who)save()}
+ catch(e){db=null;say('เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ให้ Export PDF ก่อนปิดหน้านี้',true)}})();
+}
+</script></body></html>
